@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Build　Myself</title>
+    <style>
+      body {
+        background-color: #bdc2c6;
+        padding: 20px 10px;
+        word-break: break-word;
+        padding-bottom: 100px;
+      }
+      header {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+      p {
+        margin: 0;
+      }
+      .brand-title {
+        width: 230px;
+        font-size: 30px;
+        font-weight: 900;
+      }
+      .brand-subtitle {
+        font-size: 24px;
+        font-weight: 500;
+      }
+      section {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        margin-top: 100px;
+        margin-bottom: 100px;
+      }
+      .hero-title {
+        font-size: 45px;
+        font-weight: 900;
+      }
+      .hero-subtitle {
+        font-size: 28px;
+        font-weight: 700;
+      }
+      .hero-tags {
+        font-size: 24px;
+        font-weight: 500;
+      }
+      .hero-button {
+        font-size: 26px;
+        margin-top: 15px;
+        padding: 0 20px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      .hero-button:hover {
+        transform: scale(1.05);
+      }
+      .efforts-title {
+        font-size: 35px;
+      }
+      .efforts-card {
+        padding-bottom: 10px;
+        width: 100%;
+        max-width: 300px;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        margin-bottom: 80px;
+      }
+      .efforts-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+      }
+      .efforts-badge {
+        max-width: 200px;
+        display: inline-block;
+        background-color: #6f88a2;
+        line-height: 1;
+        padding: 4px 10px;
+        font-size: 28px;
+      }
+      .efforts-tags {
+        font-size: 26px;
+        font-weight: 500;
+      }
+      .progress-title {
+        font-size: 35px;
+      }
+      .progress-card {
+        padding-bottom: 10px;
+        width: 100%;
+        max-width: 300px;
+        display: flex;
+        flex-direction: column;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        margin-bottom: 80px;
+        padding-left: 10px;
+      }
+      .progress-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+      }
+      .progress-row {
+        display: flex;
+        flex-direction: row;
+        gap: 5px;
+      }
+      .progress-bar {
+        width: 100%;
+        max-width: 250px;
+        background-color: #5e6061;
+        display: flex;
+        flex-direction: row;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .programming-fill {
+        background-color: #ffffff;
+        width: 0%;
+        transition: 1s ease;
+      }
+      .progress-tags {
+        font-size: 24px;
+        font-weight: 500;
+      }
+      .progress-text {
+        font-size: 24px;
+        font-weight: 500;
+        padding-top: 10px;
+      }
+      .training-fill {
+        background-color: #ffffff;
+        width: 0%;
+        transition: 1s ease;
+      }
+      .reading-fill {
+        background-color: #ffffff;
+        width: 0%;
+        transition: 1s ease;
+      }
+      .summary-card {
+        display: flex;
+        flex-direction: column;
+        gap: 30px;
+      }
+      .summary-title {
+        font-size: 45px;
+        font-weight: 900;
+      }
+      .summary-text {
+        font-size: 35px;
+        font-weight: 700;
+      }
+      .summary-end {
+        font-size: 30px;
+        font-weight: 500;
+      }
+
+      @media (min-width: 768px) {
+        body {
+          width: 100%;
+          background-color: #1c1b1bfb;
+          color: #f9fafb;
+          max-width: 1200px;
+          margin: 0 auto;
+        }
+        section {
+          justify-content: center;
+          align-items: center;
+        }
+        .pc-row {
+          display: flex;
+          gap: 50px;
+          margin-top: 100px;
+        }
+        .hero-br {
+          display: none;
+        }
+        .brand-title {
+          text-align: center;
+          font-size: 40px;
+          width: 800px;
+        }
+        .brand-subtitle {
+          font-size: 30px;
+        }
+        .hero-title {
+          font-size: 70px;
+        }
+        .hero-subtitle {
+          font-size: 50px;
+        }
+        .hero-tags {
+          font-size: 45px;
+        }
+        .hero-button {
+          font-size: 40px;
+          margin-top: 100px;
+        }
+        .efforts-title {
+          font-size: 60px;
+          margin-top: 100px;
+        }
+        .efforts-card {
+          max-width: 400px;
+        }
+        .efforts-badge {
+          max-width: 300px;
+          font-size: 40px;
+        }
+        .efforts-tags {
+          font-size: 35px;
+        }
+        .progress-title {
+          font-size: 60px;
+        }
+        .progress-card {
+          max-width: 400px;
+        }
+        .progress-badge {
+          font-size: 40px;
+        }
+        .progress-tags {
+          font-size: 35px;
+        }
+        .progress-text {
+          font-size: 30px;
+        }
+        .summary-title {
+          font-size: 70px;
+        }
+        .summary-text {
+          font-size: 50px;
+        }
+        .summary-end {
+          font-size: 40px;
+        }
+        .hero {
+          margin: 200px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1 class="brand-title">Build Myself</h1>
+      <p class="brand-subtitle">Small　habits,　Big　changes.</p>
+    </header>
+    <main>
+      <section class="hero">
+        <h1 class="hero-title">
+          変わりたい、<br class="hero-br" />で終わらせない。
+        </h1>
+        <h2 class="hero-subtitle">積み上げで人生を変える。</h2>
+        <p class="hero-tags">Programming / Training / Reading</p>
+        <button id="btn" class="hero-button">View Progress</button>
+      </section>
+      <section class="efforts">
+        <h2 class="efforts-title">What I’m Building</h2>
+        <div class="pc-row">
+          <div class="efforts-card">
+            <h2 class="efforts-badge">Programming</h2>
+            <p class="efforts-tags">HTML / CSS / JS</p>
+            <p class="efforts-tags">
+              <strong>Building skills</strong><br />through daily practice.
+            </p>
+          </div>
+          <div class="efforts-card">
+            <h2 class="efforts-badge">Training</h2>
+            <p class="efforts-tags">Strength & Cardio</p>
+            <p class="efforts-tags">
+              <strong>Getting stronger</strong><br />
+              one workout at a time.
+            </p>
+          </div>
+          <div class="efforts-card">
+            <h2 class="efforts-badge">Reading</h2>
+            <p class="efforts-tags">Books & Learning</p>
+            <p class="efforts-tags">
+              <strong> Learning new ideas</strong><br />
+              to grow every day.
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="progress" id="progress">
+        <h2 class="progress-title">Growth in Progress</h2>
+        <div class="pc-row">
+          <div class="progress-card">
+            <h2 class="progress-badge">Programming</h2>
+            <div class="progress-row">
+              <div class="progress-bar">
+                <div class="programming-fill" id="fill">　</div>
+              </div>
+              <p class="progress-tags" id="tag">0%</p>
+            </div>
+            <p class="progress-text">Learning every day</p>
+          </div>
+          <div class="progress-card">
+            <h2 class="progress-badge">Training</h2>
+            <div class="progress-row">
+              <div class="progress-bar">
+                <div class="training-fill" id="fill1">　</div>
+              </div>
+              <p class="progress-tags" id="tag1">0%</p>
+            </div>
+            <p class="progress-text">
+              Bench press 65kg.<br /><strong
+                >Building strength step by step.</strong
+              >
+            </p>
+          </div>
+          <div class="progress-card">
+            <h2 class="progress-badge">Reading</h2>
+            <div class="progress-row">
+              <div class="progress-bar">
+                <div class="reading-fill" id="fill2">　</div>
+              </div>
+              <p class="progress-tags" id="tag2">0%</p>
+            </div>
+            <p class="progress-text">
+              <strong> Growing through</strong><br />
+              daily reading.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <section class="summary">
+        <div class="summary-card">
+          <h2 class="summary-title">Still in Progress</h2>
+          <p class="summary-text">
+            This is not the finish line. <br />
+            Just the beginning.
+          </p>
+          <p class="summary-end">Small habits. <br />Big changes.</p>
+        </div>
+      </section>
+    </footer>
+    <script src="4作品目script.js"></script>
+  </body>
+</html>
